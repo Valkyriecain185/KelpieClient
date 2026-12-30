@@ -1,6 +1,6 @@
 [package]
 name = "oneclient_protocol"
-description = "The oneclient:// url scheme, its OS registration and cluster shortcuts"
+description = "The kelpieclient:// url scheme, its OS registration and cluster shortcuts"
 version.workspace = true
 license.workspace = true
 edition.workspace = true

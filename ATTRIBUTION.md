@@ -4,7 +4,20 @@ The source code of this repository is licensed under the GNU General Public Lice
 
 ## Kelpie Client
 
-Kelpie Client is a modified version of OneClient / OneLauncher (<https://github.com/Polyfrost/OneLauncher>), first modified in December 2026. It is released under the same license, GPL-3.0-only, and is not affiliated with or endorsed by Polyfrost. The Polyfrost and OneClient logos were replaced with original Kelpie Client artwork. The notices below belong to the upstream project and are kept as required.
+Kelpie Client is a modified version of OneClient / OneLauncher (<https://github.com/Polyfrost/OneLauncher>), first modified in December 2026. It is released under the same license, GPL-3.0-only, and is not affiliated with or endorsed by Polyfrost. The Polyfrost and OneClient logos and the home background were replaced with original Kelpie Client artwork. The notices below belong to the upstream project and are kept as required.
+
+```txt
+Kelpie Client - A Minecraft Launcher, based on OneClient
+Copyright (C) 2026 Kelpie Client contributors (modifications)
+Copyright (C) 2023~CURRENT  Polyfrost and Contributors
+
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, version 3 of the License.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
+```
 
 ## OneLauncher
 
@@ -49,7 +62,7 @@ This includes, but may not be limited to, the following files:
 
 ## Additional Libraries
 
-The following are libraries, projects, and codebases which we (Polyfrost and Contributors) copied or modified, with additional attribution inline (THIS IS A NON-EXHAUSTIVE LIST, IF WE ARE MISSING A LICENSE, PLEASE LEAVE A TICKET IN [our Discord server](https://polyfrost.org/discord)):
+The following are libraries, projects, and codebases which Polyfrost and Contributors copied or modified, with additional attribution inline (THIS IS A NON-EXHAUSTIVE LIST, IF WE ARE MISSING A LICENSE, PLEASE EMAIL [lewismcstay6@gmail.com](mailto:lewismcstay6@gmail.com)):
 
 ## [Gamemode]
 

@@ -8,13 +8,14 @@ resolver = "3"
 authors = [
   "Polyfrost",
   "Polyfrost Contributors",
+  "Kelpie Client contributors",
 ]
-documentation = "https://github.com/Polyfrost/OneLauncher"
+documentation = "https://kelpieclient.sentinal-dev.co.uk"
 edition = "2024"
-homepage = "https://polyfrost.org/projects/oneclient"
+homepage = "https://kelpieclient.sentinal-dev.co.uk"
 license = "GPL-3.0-only"
 readme = "README.md"
-repository = "https://github.com/Polyfrost/OneLauncher"
+repository = "https://github.com/Valkyriecain185/KelpieClient"
 rust-version = "1.97"
 version = "2.16.1"
 

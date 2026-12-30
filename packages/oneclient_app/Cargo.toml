@@ -109,8 +109,8 @@ identifier = "org.kelpieclient.KelpieClient"
 category = "Game"
 publisher = "Kelpie Client"
 copyright = "© 2026 Kelpie Client. Based on OneClient, © Polyfrost and Contributors"
-homepage = "https://polyfrost.org/projects/oneclient"
-long-description = "Next-generation open source Minecraft launcher"
+homepage = "https://kelpieclient.sentinal-dev.co.uk"
+long-description = "A free, open source launcher for Minecraft: Java Edition, with mods already set up for you"
 formats = ["nsis", "app", "dmg", "deb", "appimage"]
 binaries = [{ path = "kelpie_client", main = true }]
 icons = [

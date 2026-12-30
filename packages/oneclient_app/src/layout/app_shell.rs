@@ -325,7 +325,7 @@ pub(crate) fn appshell_overlay(alpha: f32, versions: bool) -> Rect {
         )
 }
 
-pub const HOME_BACKGROUND_ASSET: &str = "backgrounds/CavesAndCliffs.jpg";
+pub const HOME_BACKGROUND_ASSET: &str = "backgrounds/KelpieLoch.jpg";
 
 fn home_art(cluster: Option<&Cluster>) -> DynamicArt {
     cluster

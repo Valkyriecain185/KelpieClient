@@ -3,15 +3,24 @@
 <img src=".github/media/RepoBanner.png" alt="Kelpie Client" />
 
 # Kelpie Client
-An open source Minecraft client and launcher with packaged, pre-configured mods in one click.
+
+A free, open source launcher for Minecraft: Java Edition, with mods already set up for you.
+
+[Website](https://kelpieclient.sentinal-dev.co.uk) · [Source](https://github.com/Valkyriecain185/KelpieClient) · [Privacy](https://kelpieclient.sentinal-dev.co.uk/privacy.html) · [Contributing](CONTRIBUTING.md) · [Credits](ATTRIBUTION.md)
 
 </div>
 
-Kelpie Client is a modified version of [OneClient](https://github.com/Polyfrost/OneLauncher) by Polyfrost and Contributors,
-licensed under [GPL-3.0](LICENSE). It is an independent project, not affiliated with or endorsed by Polyfrost.
-See [ATTRIBUTION.md](ATTRIBUTION.md) for credits.
+## Features
 
-The crates keep their upstream `oneclient_*` names so upstream changes stay easy to merge.
+- **Ready-made instances** with performance and quality-of-life mods configured for your Minecraft version
+- **Mods and modpacks** from Modrinth and CurseForge, installed from inside the launcher
+- **Custom instances** with the Minecraft version and mod loader you choose
+- **Imports** from Prism Launcher, MultiMC and CurseForge exports
+- **Java** downloaded for you when the game needs it
+- **Themes** in dark, light, glass and pixel styles, or your own colours
+
+You need a Microsoft account that owns Minecraft: Java Edition. There are no public downloads yet; they will be on the
+[website](https://kelpieclient.sentinal-dev.co.uk). Until then, you can [build it yourself](#building--running).
 
 ## Contributing
 
@@ -62,3 +71,17 @@ Versions and release notes come from [Knope](https://knope.tech) change files in
 Add one per user-facing change with `knope document-change` (installed via `cargo install knope`). The
 `Kelpie Client Release Build` workflow consumes them, bumps the version, writes [`CHANGELOG.md`](./CHANGELOG.md),
 and uses the new entry as the GitHub release body, which is what the launcher's changelog page shows.
+
+
+## License
+
+Kelpie Client is licensed under the [GNU General Public License, version 3 only](LICENSE).
+
+It is a modified version of [OneClient](https://github.com/Polyfrost/OneLauncher), copyright Polyfrost and Contributors,
+first modified in December 2026. Kelpie Client is an independent project, not affiliated with or endorsed by Polyfrost.
+[ATTRIBUTION.md](ATTRIBUTION.md) has the full copyright notices and third-party credits.
+
+The crates keep their upstream `oneclient_*` names so upstream changes stay easy to merge, and releases before
+December 2026 in the [changelog](CHANGELOG.md) are upstream's.
+
+NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.
