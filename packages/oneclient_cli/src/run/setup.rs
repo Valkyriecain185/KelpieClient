@@ -190,7 +190,7 @@ pub(super) async fn run(
 }
 
 async fn terms(state: &LauncherState, accept: bool, out: &Output) -> anyhow::Result<()> {
-    let document = oneclient_core::fetch_terms(&state.services.requester).await?;
+    let document = oneclient_core::bundled_terms();
     if super::about::has_accepted(&state.settings.read(), &document) {
         return Ok(());
     }
@@ -200,7 +200,7 @@ async fn terms(state: &LauncherState, accept: bool, out: &Output) -> anyhow::Res
             let prompt = Prompt::new(
             "Terms of service",
             format!(
-                "Read them at {} or with `kelpie terms show`. Declining turns off Polyfrost's online services.",
+                "Read them at {} or with `kelpie terms show`. Declining turns off online features.",
                 document.terms_url()
             ),
         )

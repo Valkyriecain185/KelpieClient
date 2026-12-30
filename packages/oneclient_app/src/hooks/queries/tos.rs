@@ -1,5 +1,5 @@
 use freya::query::{Query, QueryCapability, UseQuery, use_query};
-use oneclient_core::{LauncherError, TermsDocument, fetch_terms};
+use oneclient_core::{LauncherError, TermsDocument, bundled_terms};
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
 pub struct TermsKeys {
@@ -15,8 +15,7 @@ impl QueryCapability for TermsQuery {
     type Keys = TermsKeys;
 
     async fn run(&self, _keys: &Self::Keys) -> Result<Self::Ok, Self::Err> {
-        let state = crate::launcher::state()?;
-        fetch_terms(&state.services.requester).await
+        Ok(bundled_terms())
     }
 }
 

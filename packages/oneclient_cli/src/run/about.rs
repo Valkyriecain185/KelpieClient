@@ -46,7 +46,7 @@ pub(super) async fn terms(
 ) -> anyhow::Result<()> {
     match command {
         TermsCommand::Show => {
-            let document = oneclient_core::fetch_terms(&state.services.requester).await?;
+            let document = oneclient_core::bundled_terms();
             let mut text = crate::markdown::render(&document.terms);
             if let Some(privacy) = &document.privacy {
                 text.push_str(&format!(
@@ -60,7 +60,7 @@ pub(super) async fn terms(
             Ok(())
         }
         TermsCommand::Accept => {
-            let document = oneclient_core::fetch_terms(&state.services.requester).await?;
+            let document = oneclient_core::bundled_terms();
             accept_terms(state, &document, out).await
         }
         TermsCommand::Decline => decline_terms(state, out).await,
@@ -77,7 +77,7 @@ pub(super) async fn accept_terms(
     out.line(format!("{} Accepted the terms", good("✓")));
     if was_declined {
         out.line(dim(
-            "Kelpie Client reconnects to Polyfrost services the next time it starts",
+            "Kelpie Client reconnects to its online services the next time it starts",
         ));
     }
     Ok(())
@@ -106,7 +106,7 @@ pub(super) async fn decline_terms(state: &LauncherState, out: &Output) -> anyhow
     })
     .await?;
     ipc::send(IpcCommand::DeclineTerms);
-    out.line("Declined the terms, Polyfrost's online services are off");
+    out.line("Declined the terms, online features are off");
     Ok(())
 }
 

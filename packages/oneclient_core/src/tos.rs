@@ -1,10 +1,6 @@
 use serde::{Deserialize, Serialize};
 
-use crate::{LauncherError, LauncherResult};
 use oneclient_common::constants;
-use oneclient_common::paths;
-use oneclient_net::RequestClient;
-use oneclient_net::{EtagPolicy, fetch_cached};
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct TermsDocument {
@@ -48,23 +44,39 @@ impl TermsDocument {
     }
 }
 
-#[tracing::instrument(level = "debug", skip(net))]
-pub async fn fetch_terms(net: &RequestClient) -> LauncherResult<TermsDocument> {
-    let url = format!("{}/oneclient/tos.json", net.config().meta_url_base);
-    let cache_path = paths::caches_dir()?.join("TERMS.json");
+/// Raise either when its text changes in a way that matters, so players are asked again.
+/// That includes a change to Polyfrost's terms, which cover the online features
+const TERMS_VERSION: u32 = 1;
+const PRIVACY_VERSION: u32 = 1;
 
-    let fetched = fetch_cached(net, &url, &cache_path, EtagPolicy::CommitNow)
-        .await?
-        .ok_or_else(|| LauncherError::InvalidSettingsProfile {
-            reason: "terms are unavailable and not cached".to_string(),
-        })?;
-
-    Ok(fetched.json()?)
+/// Kelpie Client's own terms, also published on the website. Upstream's `tos.json` is a
+/// contract with Polyfrost, so it is linked from these rather than shown as ours
+#[must_use]
+pub fn bundled_terms() -> TermsDocument {
+    TermsDocument {
+        version: TERMS_VERSION,
+        privacy_version: Some(PRIVACY_VERSION),
+        updated_at: None,
+        terms: include_str!("../assets/terms.md").to_string(),
+        privacy: Some(include_str!("../assets/privacy.md").to_string()),
+        terms_url: None,
+        privacy_url: None,
+    }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn bundled_terms_link_to_our_pages_and_disclose_the_online_services() {
+        let document = bundled_terms();
+
+        assert_eq!(document.terms_url(), constants::TOS_URL);
+        assert_eq!(document.privacy_url(), constants::PRIVACY_URL);
+        assert!(document.terms.contains("https://polyfrost.org/legal/terms"));
+        assert!(document.privacy_body().is_some());
+    }
 
     #[test]
     fn parses_minimal_document() {

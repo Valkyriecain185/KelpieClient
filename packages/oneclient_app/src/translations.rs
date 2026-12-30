@@ -306,15 +306,12 @@ fn parse_translations(bytes: &[u8]) -> Option<HashMap<String, String>> {
     (!table.is_empty()).then_some(table)
 }
 
-/// Community translations come from upstream and name OneClient. Text whose English names
-/// Polyfrost or OneClient on purpose (terms, credits) is dropped unless it agrees, so the
+/// Community translations come from upstream and name OneClient. Text that disagrees with
+/// the English about naming Polyfrost (terms, credits, support links) is dropped, so the
 /// player sees the English instead of a wrong claim
 fn rebrand(english: &str, value: &str) -> Option<String> {
-    if english.contains("Polyfrost") && !value.contains("Polyfrost") {
-        return None;
-    }
-    // Upstream translations may still point players at Polyfrost support
-    if value.contains("discord.gg/polyfrost") {
+    let names_polyfrost = |text: &str| text.to_lowercase().contains("polyfrost");
+    if names_polyfrost(english) != names_polyfrost(value) {
         return None;
     }
     if english.contains("OneClient") {
