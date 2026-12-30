@@ -49,7 +49,7 @@ pub type ClusterGroups = BTreeMap<ReleaseLine, Vec<Cluster>>;
 /// Default display title for built-in OneClient versions that have not been renamed.
 pub fn builtin_oneclient_title(cluster: &Cluster) -> Option<String> {
     (cluster.kind == ClusterKind::OneClient && !cluster.has_own_name())
-        .then(|| format!("{} OneClient", cluster.mc_version))
+        .then(|| format!("{} Kelpie Client", cluster.mc_version))
 }
 
 /// The modern scheme puts a full release in the first two components (`26.1`) so each

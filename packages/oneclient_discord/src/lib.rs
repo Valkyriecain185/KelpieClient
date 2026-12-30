@@ -4,7 +4,7 @@ use std::time::{Duration, Instant};
 use discord_rich_presence::activity::{Activity, Assets, Button, Timestamps};
 use discord_rich_presence::{DiscordIpc, DiscordIpcClient};
 
-use oneclient_common::constants::DISCORD_CLIENT_ID;
+use oneclient_common::constants::{DISCORD_CLIENT_ID, WEBSITE_URL};
 
 #[cfg(all(test, unix))]
 mod reconnect_tests;
@@ -199,19 +199,19 @@ impl Worker {
             } => format!("{cluster} ({mc_version})"),
         };
 
-        let activity = Activity::new()
+        let mut activity = Activity::new()
             .details(details)
             .state(&state)
             .timestamps(Timestamps::new().start(self.presence_since))
             .assets(
                 Assets::new()
                     .large_image(LARGE_IMAGE)
-                    .large_text("OneClient"),
-            )
-            .buttons(vec![Button::new(
-                self.strings.website_button.as_str(),
-                "https://polyfrost.org/",
-            )]);
+                    .large_text("Kelpie Client"),
+            );
+        if let Some(url) = WEBSITE_URL {
+            activity =
+                activity.buttons(vec![Button::new(self.strings.website_button.as_str(), url)]);
+        }
 
         if let Err(err) = self.client.set_activity(activity) {
             tracing::warn!("Discord RPC set_activity failed: {err}");

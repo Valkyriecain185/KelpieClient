@@ -1,59 +1,17 @@
 <div align="center">
 
-<img src=".github/media/RepoBanner.png" alt="Repository Banner" />
+<img src=".github/media/RepoBanner.png" alt="Kelpie Client" />
 
-# OneClient  |  OneLauncher
-The monorepo containing the code for OneLauncher, OneClient, and their core backend.
-
-OneClient is a Minecraft client featuring fully 100% open-source components, offering many packaged and pre-configured mods in one click.
+# Kelpie Client
+An open source Minecraft client and launcher with packaged, pre-configured mods in one click.
 
 </div>
 
-## Installing
+Kelpie Client is a modified version of [OneClient](https://github.com/Polyfrost/OneLauncher) by Polyfrost and Contributors,
+licensed under [GPL-3.0](LICENSE). It is an independent project, not affiliated with or endorsed by Polyfrost.
+See [ATTRIBUTION.md](ATTRIBUTION.md) for credits.
 
-You can install the latest release of OneClient from our website: [https://polyfrost.org/projects/oneclient](https://polyfrost.org/projects/oneclient)
-as well as our [GitHub releases](https://github.com/Polyfrost/OneLauncher/releases/latest).
-
-| Windows (x86_64 & ARM64) | macOS (Intel & Apple Silicon) | Linux (x86_64)                                          |
-|--------------------------|-------------------------------|---------------------------------------------------------|
-| Installer 🔄      | DMG 🔄                        | AppImage 🔄                                             |
-|                  | App Bundle 🔄                 | DEB                                                     |
-|                  |                               | RPM                                                     |
-|                  |                               | *[RPM (COPR)](https://copr.fedorainfracloud.org/coprs/polyfrost/OneClient/) 🔄 |
-|                  |                               | [AUR](https://aur.archlinux.org/packages/oneclient-bin)|
-|                  |                               | Flatpak|
-
-> 🔄 = Has support for autoupdating built-in
-
-<details>
-
-<summary><h3>Flatpak Installation</h3></summary>
-
-On most big distros, you can just double-click the .flatpak file to install it. You can also:
-1. First, navigate to the folder the .flatpak was downloaded in: (e.g. Downloads)
-```
-cd Downloads
-```
-2. You can then install the package: (change filename with the one you downloaded)
-```
-flatpak install ./OneClient_2.11.0_linux_x86_64.flatpak 
-```
-</details>
-<details>
-
-<summary><h3>COPR Installation</h3></summary>
-
-On supported distributions (RHEL, Fedora, etc.), you can make use of the Fedora COPR instead of using the AppImage or manually installing the RPM file.
-1. First, you have to enable the repository:
-```
-sudo dnf copr enable polyfrost/OneClient
-```
-2. You can then install the package:
-```
-sudo dnf install oneclient-bin
-```
-
-</details>
+The crates keep their upstream `oneclient_*` names so upstream changes stay easy to merge.
 
 ## Contributing
 
@@ -74,6 +32,9 @@ cargo run -p oneclient_app
 # Build a release binary
 cargo build -p oneclient_app --release
 ```
+
+CurseForge needs an API key at build time. Set `ONECLIENT_CURSEFORGE_API_KEY` as an environment variable, or in
+the `[env]` table of your own `~/.cargo/config.toml`. Never commit it.
 
 
 ### Packaging / Releasing
@@ -99,10 +60,5 @@ The workspace shares a single version, defined in the root [`Cargo.toml`](./Carg
 
 Versions and release notes come from [Knope](https://knope.tech) change files in [`.changeset/`](./.changeset).
 Add one per user-facing change with `knope document-change` (installed via `cargo install knope`). The
-`OneClient Release Build` workflow consumes them, bumps the version, writes [`CHANGELOG.md`](./CHANGELOG.md),
+`Kelpie Client Release Build` workflow consumes them, bumps the version, writes [`CHANGELOG.md`](./CHANGELOG.md),
 and uses the new entry as the GitHub release body, which is what the launcher's changelog page shows.
-
-
-## Code signing
-
-This program uses free code signing provided by [SignPath.io](https://signpath.io?utm_source=foundation&utm_medium=github&utm_campaign=0install), and a certificate by the [SignPath Foundation](https://signpath.org?utm_source=foundation&utm_medium=github&utm_campaign=0install). We thank them very much to their contributions to OSS software!

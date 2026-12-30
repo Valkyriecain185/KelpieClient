@@ -51,16 +51,16 @@ pub fn init(enabled: bool) -> Option<ClientInitGuard> {
         return None;
     }
 
-    if cfg!(debug_assertions) && option_env!("ONECLIENT_SENTRY_DSN").is_none() {
-        tracing::debug!("crash reporting skipped: debug build without an explicit DSN");
+    let Some(dsn) = SENTRY_DSN else {
+        tracing::debug!("crash reporting skipped: built without a DSN");
         return None;
-    }
+    };
 
     oneclient_net::install_crypto_provider();
     let guard = sentry::init((
-        SENTRY_DSN,
+        dsn,
         ClientOptions::new()
-            .release(format!("oneclient@{}", env!("CARGO_PKG_VERSION")))
+            .release(format!("kelpieclient@{}", env!("CARGO_PKG_VERSION")))
             .environment(ENVIRONMENT)
             .attach_stacktrace(true)
             .send_default_pii(false)

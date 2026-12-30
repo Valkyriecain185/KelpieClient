@@ -298,12 +298,29 @@ fn parse_translations(bytes: &[u8]) -> Option<HashMap<String, String>> {
     let table: HashMap<String, String> = parsed
         .into_iter()
         .filter_map(|(key, value)| {
-            let value = value.as_str()?.to_string();
             let english = source.get(&key)?;
+            let value = rebrand(english, value.as_str()?)?;
             (i18n::arity(english) == i18n::arity(&value)).then_some((key, value))
         })
         .collect();
     (!table.is_empty()).then_some(table)
+}
+
+/// Community translations come from upstream and name OneClient. Text whose English names
+/// Polyfrost or OneClient on purpose (terms, credits) is dropped unless it agrees, so the
+/// player sees the English instead of a wrong claim
+fn rebrand(english: &str, value: &str) -> Option<String> {
+    if english.contains("Polyfrost") && !value.contains("Polyfrost") {
+        return None;
+    }
+    // Upstream translations may still point players at Polyfrost support
+    if value.contains("discord.gg/polyfrost") {
+        return None;
+    }
+    if english.contains("OneClient") {
+        return Some(value.to_string());
+    }
+    Some(value.replace("OneClient", crate::constants::WINDOW_TITLE))
 }
 
 fn release_of(path: &Path) -> Option<u64> {

@@ -34,7 +34,7 @@ fn scratch_home() -> PathBuf {
 }
 
 async fn cli(home: &PathBuf, args: &[&str]) -> Finished {
-    let mut command = tokio::process::Command::new(env!("CARGO_BIN_EXE_oneclient"));
+    let mut command = tokio::process::Command::new(env!("CARGO_BIN_EXE_kelpie"));
     command
         .args(args)
         .env("HOME", home)
@@ -125,7 +125,7 @@ async fn commands_run_in_the_open_app() {
     let run = tokio::spawn({
         let home = home.clone();
         async move {
-            let mut command = tokio::process::Command::new(env!("CARGO_BIN_EXE_oneclient"));
+            let mut command = tokio::process::Command::new(env!("CARGO_BIN_EXE_kelpie"));
             command
                 .arg("ps")
                 .env("HOME", &home)

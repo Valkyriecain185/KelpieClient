@@ -706,7 +706,7 @@ fn miniature(theme: &Theme, pixel: bool, dense: bool, manage: bool) -> Element {
         .spacing(6.)
         .child(theme_icon(theme, "icon-logo", 13., header_ink))
         .child(
-            text("OneClient", title_size, header_ink).font_weight(if pixel {
+            text("Kelpie Client", title_size, header_ink).font_weight(if pixel {
                 FontWeight::NORMAL
             } else {
                 FontWeight::BOLD

@@ -17,7 +17,7 @@ use crate::{
 
 #[derive(Debug, Clone, Subcommand)]
 pub enum CliCommand {
-    /// Set OneClient up for the first time, or finish setting it up
+    /// Set Kelpie Client up for the first time, or finish setting it up
     Setup(SetupArgs),
     /// Bring in a modpack, a shared cluster or another launcher's game folders
     #[command(subcommand)]
@@ -27,7 +27,7 @@ pub enum CliCommand {
     /// Commands for every cluster: list, create, shared folder groups
     #[command(subcommand)]
     Clusters(ClustersCommand),
-    /// Everything about one cluster: `oneclient cluster <cluster> <command>`
+    /// Everything about one cluster: `kelpie cluster <cluster> <command>`
     #[command(visible_alias = "c")]
     Cluster(ClusterScope),
     /// Find mods, resource packs, shaders and data packs, add them with `cluster <c> package add`
@@ -39,7 +39,7 @@ pub enum CliCommand {
     /// Clusters synced to the cloud
     #[command(subcommand)]
     Cloud(CloudTop),
-    /// The bundles OneClient clusters are built from
+    /// The bundles Kelpie Client clusters are built from
     #[command(subcommand)]
     Bundle(BundleTop),
     /// Manage Minecraft accounts
@@ -63,7 +63,7 @@ pub enum CliCommand {
         #[command(subcommand)]
         action: Option<TermsCommand>,
     },
-    /// Show what changed in the latest OneClient release
+    /// Show what changed in the latest Kelpie Client release
     Changelog {
         /// Every release instead of only the latest
         #[arg(long)]
@@ -71,11 +71,11 @@ pub enum CliCommand {
     },
     /// Print version and system details for bug reports
     Info,
-    /// Check for a OneClient update
+    /// Check for a Kelpie Client update
     SelfUpdate,
-    /// Bring the OneClient window to the front
+    /// Bring the Kelpie Client window to the front
     Focus,
-    /// Quit OneClient
+    /// Quit Kelpie Client
     Quit,
 }
 
@@ -378,7 +378,7 @@ mod tests {
     use crate::Cli;
 
     fn lower(args: &[&str]) -> Command {
-        let cli = Cli::try_parse_from(std::iter::once("oneclient").chain(args.iter().copied()))
+        let cli = Cli::try_parse_from(std::iter::once("kelpie").chain(args.iter().copied()))
             .unwrap_or_else(|err| panic!("{args:?}: {err}"));
         cli.command.expect("a command").lower()
     }
@@ -419,7 +419,7 @@ mod tests {
     #[test]
     fn a_cluster_named_like_a_command_is_picked_by_its_id() {
         // clap reads a command word before a positional, so `cluster info info` cannot work
-        assert!(Cli::try_parse_from(["oneclient", "cluster", "info", "info"]).is_err());
+        assert!(Cli::try_parse_from(["kelpie", "cluster", "info", "info"]).is_err());
         assert!(lowered_json(&["cluster", "4", "info"]).contains(r#""cluster":"4""#));
     }
 
@@ -450,8 +450,8 @@ mod tests {
     #[test]
     fn browsing_is_not_offered_inside_a_cluster() {
         assert!(
-            Cli::try_parse_from(["oneclient", "cluster", "PvP", "package", "search", "x"]).is_err()
+            Cli::try_parse_from(["kelpie", "cluster", "PvP", "package", "search", "x"]).is_err()
         );
-        assert!(Cli::try_parse_from(["oneclient", "cluster", "PvP", "create", "x"]).is_err());
+        assert!(Cli::try_parse_from(["kelpie", "cluster", "PvP", "create", "x"]).is_err());
     }
 }

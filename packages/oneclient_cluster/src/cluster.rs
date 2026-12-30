@@ -131,7 +131,7 @@ impl Cluster {
     /// The launcher's display name for a built-in OneClient instance.
     pub fn display_name(&self) -> String {
         if self.kind == ClusterKind::OneClient && !self.has_own_name() {
-            format!("{} OneClient {}", self.mc_version, self.mc_loader)
+            format!("{} Kelpie Client {}", self.mc_version, self.mc_loader)
         } else {
             self.name.clone()
         }

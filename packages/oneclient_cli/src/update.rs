@@ -1,10 +1,19 @@
 use cargo_packager_updater::{Config, Error, Update, UpdaterBuilder, WindowsConfig, check_update};
 use oneclient_java::{HostArch, HostOs, HostTarget};
 
-pub const UPDATER_PUBKEY: &str = "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDFGODk3MkMyMjg0MjFDMDUKUldRRkhFSW93bktKSHpkWjNEMXNzaDVINVpCTU8xSnhuK2RnV0dTZ2FkcFJWbG1zUkhGYTNjaUkK";
-pub const UPDATER_ENDPOINT: &str =
-    "https://github.com/Polyfrost/OneLauncher/releases/latest/download/latest.json";
-pub const RELEASES_URL: &str = "https://github.com/Polyfrost/OneLauncher/releases/latest";
+/// Updates are off unless the build names its own release feed and signing key. Upstream's
+/// feed must never be used here: it would replace Kelpie Client with OneClient
+pub const UPDATER_ENDPOINT: Option<&str> = option_env!("ONECLIENT_UPDATER_ENDPOINT");
+pub const UPDATER_PUBKEY: Option<&str> = option_env!("ONECLIENT_UPDATER_PUBKEY");
+pub const RELEASES_URL: &str = match option_env!("ONECLIENT_RELEASES_URL") {
+    Some(url) => url,
+    None => "",
+};
+
+#[must_use]
+pub fn updates_configured() -> bool {
+    UPDATER_ENDPOINT.is_some() && UPDATER_PUBKEY.is_some()
+}
 
 pub fn can_self_update() -> bool {
     if cfg!(debug_assertions) {
@@ -28,10 +37,13 @@ pub fn can_self_update() -> bool {
 }
 
 pub fn check_for_update() -> anyhow::Result<Option<Update>> {
+    let (Some(endpoint), Some(pubkey)) = (UPDATER_ENDPOINT, UPDATER_PUBKEY) else {
+        return Ok(None);
+    };
     let current: cargo_packager_updater::semver::Version = env!("CARGO_PKG_VERSION").parse()?;
     let config = Config {
-        endpoints: vec![UPDATER_ENDPOINT.parse()?],
-        pubkey: UPDATER_PUBKEY.into(),
+        endpoints: vec![endpoint.parse()?],
+        pubkey: pubkey.into(),
         // The NSIS installer recreates the desktop and start menu shortcuts on every passive
         // install unless told not to, which brings back a shortcut the user deleted
         windows: Some(WindowsConfig {

@@ -1,4 +1,4 @@
-name: OneClient Release Build
+name: Kelpie Client Release Build
 
 
 on:
@@ -68,14 +68,14 @@ jobs:
             exit 1
           fi
           TAG="oneclient-$VERSION"
-          echo "Releasing OneClient $VERSION"
+          echo "Releasing Kelpie Client $VERSION"
 
           # Abort rather than clobber: a published release (or an existing tag,
           # which only appears once a release is published) means this version
           # already shipped. A *draft* is a previous failed/partial run of this
           # same workflow, so reuse it.
           if git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null 2>&1; then
-            echo "::error::Tag $TAG already exists on origin - OneClient $VERSION has already been released. Add a change file with \`knope document-change\` first."
+            echo "::error::Tag $TAG already exists on origin - Kelpie Client $VERSION has already been released. Add a change file with \`knope document-change\` first."
             exit 1
           fi
 
@@ -85,7 +85,7 @@ jobs:
             RELEASE_EXISTS=1
           fi
           if [ "$RELEASE_EXISTS" = "1" ] && [ "$IS_DRAFT" != "true" ]; then
-            echo "::error::Release $TAG already exists and is published - refusing to overwrite OneClient $VERSION. Add a change file with \`knope document-change\` first."
+            echo "::error::Release $TAG already exists and is published - refusing to overwrite Kelpie Client $VERSION. Add a change file with \`knope document-change\` first."
             exit 1
           fi
 
@@ -115,7 +115,7 @@ jobs:
             gh release create "$TAG" \
               --draft \
               --target "$SHA" \
-              --title "OneClient $VERSION" \
+              --title "Kelpie Client $VERSION" \
               --notes-file notes.md
           fi
 
@@ -211,15 +211,17 @@ jobs:
 
       - name: Build release binary
         shell: bash
+        env:
+          ONECLIENT_CURSEFORGE_API_KEY: ${{ secrets.ONECLIENT_CURSEFORGE_API_KEY }}
         run: |
           if [ "${{ matrix.platform }}" = windows-11-arm ]; then
             subst T: "$(cygpath -w "$GITHUB_WORKSPACE")"
             export CARGO_TARGET_DIR=T:/target
           fi
           if [ -n "${{ matrix.target }}" ]; then
-            cargo build --release --bin oneclient_app --target ${{ matrix.target }}
+            cargo build --release --bin kelpie_client --target ${{ matrix.target }}
           else
-            cargo build --release --bin oneclient_app
+            cargo build --release --bin kelpie_client
           fi
 
       - name: (macOS) Verify deployment target
@@ -227,7 +229,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          bin="target/${{ matrix.target }}/release/oneclient_app"
+          bin="target/${{ matrix.target }}/release/kelpie_client"
           minos="$(vtool -show-build "$bin" | awk '/minos/ {print $2; exit}')"
           echo "linked minos=$minos, declared minimum=${{ matrix.macos_deployment_target }}"
           if [ "$(printf '%s\n%s\n' "$minos" "${{ matrix.macos_deployment_target }}" | sort -V | tail -n1)" != "${{ matrix.macos_deployment_target }}" ]; then
@@ -240,7 +242,7 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: oneclient-windows-${{ matrix.arch }}-binary-unsigned
-          path: ${{ matrix.target != '' && format('target/{0}/release', matrix.target) || 'target/release' }}/oneclient_app.exe
+          path: ${{ matrix.target != '' && format('target/{0}/release', matrix.target) || 'target/release' }}/kelpie_client.exe
           overwrite: true
 
       - name: (macOS) Upload app binary artifact
@@ -248,7 +250,7 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: oneclient-macos-${{ matrix.arch }}-binary
-          path: target/${{ matrix.target }}/release/oneclient_app
+          path: target/${{ matrix.target }}/release/kelpie_client
           overwrite: true
 
       # cargo-packager writes AppRun as 0764 and copies it into the AppDir; appimagetool
@@ -295,8 +297,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          cp target/release/.cargo-packager/deb/*/data/usr/share/applications/oneclient_app.desktop \
-             target/release/oneclient_app.desktop
+          cp target/release/.cargo-packager/deb/*/data/usr/share/applications/kelpie_client.desktop \
+             target/release/kelpie_client.desktop
           cargo generate-rpm -p packages/oneclient_app
           cp target/generate-rpm/*.rpm "${{ steps.outdir.outputs.dir }}/"
 
@@ -321,8 +323,8 @@ jobs:
           export PATH="$tool_dir:$PATH"
           SYMS="$(mktemp -d)"
           shopt -s nullglob
-          for f in "$OUT_DIR"/oneclient_app "$OUT_DIR"/oneclient_app.exe \
-                   "$OUT_DIR"/oneclient_app.pdb "$OUT_DIR"/*.dwp "$OUT_DIR"/*.dSYM; do
+          for f in "$OUT_DIR"/kelpie_client "$OUT_DIR"/kelpie_client.exe \
+                   "$OUT_DIR"/kelpie_client.pdb "$OUT_DIR"/*.dwp "$OUT_DIR"/*.dSYM; do
             [ -e "$f" ] || continue
             cp -R "$f" "$SYMS/"
           done
@@ -400,23 +402,23 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          signed="signed-bin/oneclient_app.exe"
+          signed="signed-bin/kelpie_client.exe"
           if [ ! -e "$signed" ]; then
-            echo "::error::SignPath did not return signed-bin/oneclient_app.exe"
+            echo "::error::SignPath did not return signed-bin/kelpie_client.exe"
             ls -R signed-bin || true
             exit 1
           fi
           mkdir -p "${{ matrix.out_dir }}"
-          cp "$signed" "${{ matrix.out_dir }}/oneclient_app.exe"
+          cp "$signed" "${{ matrix.out_dir }}/kelpie_client.exe"
 
       - name: (Windows) Verify app binary is signed
         shell: pwsh
         run: |
-          $sig = Get-AuthenticodeSignature '${{ matrix.out_dir }}/oneclient_app.exe'
+          $sig = Get-AuthenticodeSignature '${{ matrix.out_dir }}/kelpie_client.exe'
           Write-Host "Authenticode status: $($sig.Status)"
           Write-Host "Signer: $($sig.SignerCertificate.Subject)"
           if ($sig.Status -eq 'NotSigned') {
-            Write-Error 'oneclient_app.exe carries no Authenticode signature'
+            Write-Error 'kelpie_client.exe carries no Authenticode signature'
             exit 1
           }
 
@@ -475,17 +477,17 @@ jobs:
           Write-Host '--- installed layout ---'
           Get-ChildItem -Recurse $dest | ForEach-Object { Write-Host $_.FullName }
 
-          if (-not (Test-Path "$dest\oneclient_app.exe")) {
-            Write-Error "oneclient_app.exe is not at the root of $dest"
+          if (-not (Test-Path "$dest\kelpie_client.exe")) {
+            Write-Error "kelpie_client.exe is not at the root of $dest"
             exit 1
           }
           foreach ($dll in @(Get-ChildItem 'target/crt/*.dll')) {
             if (-not (Test-Path (Join-Path $dest $dll.Name))) {
-              Write-Error "$($dll.Name) did not land beside oneclient_app.exe - cargo-packager put resources elsewhere, so app-local CRT loading will not work"
+              Write-Error "$($dll.Name) did not land beside kelpie_client.exe - cargo-packager put resources elsewhere, so app-local CRT loading will not work"
               exit 1
             }
           }
-          Write-Host "OK: $($(Get-ChildItem 'target/crt/*.dll').Count) CRT DLLs sit beside oneclient_app.exe"
+          Write-Host "OK: $($(Get-ChildItem 'target/crt/*.dll').Count) CRT DLLs sit beside kelpie_client.exe"
 
       - name: (Windows) Upload unsigned installer artifact
         id: win_upload_unsigned
@@ -583,7 +585,7 @@ jobs:
           path: target/${{ matrix.target }}/release
 
       - name: Restore executable bit
-        run: chmod +x target/${{ matrix.target }}/release/oneclient_app
+        run: chmod +x target/${{ matrix.target }}/release/kelpie_client
 
       - name: Install cargo-packager
         uses: ./.github/actions/install-cargo-tool
@@ -632,14 +634,14 @@ jobs:
           set -euo pipefail
           out="packages/oneclient_app/icons/generated"
           mkdir -p "$out"
-          xcrun actool packages/oneclient_app/icons/OneClient.icon \
+          xcrun actool packages/oneclient_app/icons/KelpieClient.icon \
             --compile "$out" \
-            --app-icon OneClient \
+            --app-icon KelpieClient \
             --output-partial-info-plist "$out/partial.plist" \
             --platform macosx \
             --minimum-deployment-target 26.0 \
             --errors --warnings --notices
-          rm -f "$out/OneClient.icns"
+          rm -f "$out/KelpieClient.icns"
           test -f "$out/Assets.car" || { echo "::error::actool produced no Assets.car"; exit 1; }
 
       - name: Package
@@ -732,14 +734,16 @@ jobs:
 
       - name: Build CLI
         shell: bash
+        env:
+          ONECLIENT_CURSEFORGE_API_KEY: ${{ secrets.ONECLIENT_CURSEFORGE_API_KEY }}
         run: |
           set -euo pipefail
-          cargo build --release -p oneclient_cli --bin oneclient ${{ matrix.target != '' && format('--target {0}', matrix.target) || '' }}
+          cargo build --release -p oneclient_cli --bin kelpie ${{ matrix.target != '' && format('--target {0}', matrix.target) || '' }}
           dir="target/${{ matrix.target != '' && format('{0}/', matrix.target) || '' }}release"
           ext=""
           [ "${{ matrix.os_key }}" = windows ] && ext=".exe"
           mkdir -p dist
-          cp "$dir/oneclient$ext" "dist/$CLI_NAME"
+          cp "$dir/kelpie$ext" "dist/$CLI_NAME"
 
       - name: (Windows) Upload unsigned CLI artifact
         id: win_unsigned
@@ -747,7 +751,7 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: oneclient-cli-windows-${{ matrix.arch }}-unsigned
-          path: ${{ matrix.target != '' && format('target/{0}/release', matrix.target) || 'target/release' }}/oneclient.exe
+          path: ${{ matrix.target != '' && format('target/{0}/release', matrix.target) || 'target/release' }}/kelpie.exe
           overwrite: true
 
       - name: (Windows) Submit SignPath signing request for CLI
@@ -768,11 +772,11 @@ jobs:
         if: matrix.os_key == 'windows'
         shell: pwsh
         run: |
-          $signed = 'signed-cli/oneclient.exe'
+          $signed = 'signed-cli/kelpie.exe'
           if (-not (Test-Path $signed)) { Get-ChildItem -Recurse signed-cli; Write-Error "SignPath did not return $signed"; exit 1 }
           $sig = Get-AuthenticodeSignature $signed
           Write-Host "Authenticode status: $($sig.Status) $($sig.SignerCertificate.Subject)"
-          if ($sig.Status -eq 'NotSigned') { Write-Error 'oneclient.exe carries no Authenticode signature'; exit 1 }
+          if ($sig.Status -eq 'NotSigned') { Write-Error 'kelpie.exe carries no Authenticode signature'; exit 1 }
           Copy-Item -Force $signed "dist/$env:CLI_NAME"
 
       - name: (macOS) Sign and notarize CLI

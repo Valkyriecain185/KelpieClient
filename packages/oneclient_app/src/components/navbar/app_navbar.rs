@@ -235,7 +235,7 @@ fn navbar_left(show_logo: bool, over_art: bool, glass: bool, amount: f32) -> imp
         .cross_align(Alignment::Center)
         .spacing(if glass { 10. } else { NAV_LINK_SPACING_PX / 2. })
         .a11y_id(id)
-        .a11y_alt("OneClient")
+        .a11y_alt("Kelpie Client")
         .a11y_role(AccessibilityRole::Button)
         .a11y_focusable(true)
         .cursor(CursorIcon::Pointer)

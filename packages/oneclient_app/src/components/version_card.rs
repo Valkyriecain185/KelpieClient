@@ -98,7 +98,7 @@ impl VersionCard {
             art: DynamicArt::for_version(line.major, line_art_key(line, clusters), None)
                 .max_edge(ART_PREVIEW_EDGE),
             title: line_title(line, clusters),
-            caption: "OneClient".into(),
+            caption: "Kelpie Client".into(),
             count: clusters.len(),
             play_id: target.id,
             play_name: target.display_name(),

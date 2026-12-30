@@ -64,7 +64,7 @@ fn apply_curseforge_auth(
     const API_KEY_HEADER: reqwest::header::HeaderName =
         reqwest::header::HeaderName::from_static("x-api-key");
 
-    if !is_curseforge_host(request.url()) {
+    if api_key.is_empty() || !is_curseforge_host(request.url()) {
         return Ok(());
     }
 
@@ -113,11 +113,7 @@ impl RequestClient {
                 .read_timeout(std::time::Duration::from_secs(30))
                 .timeout(std::time::Duration::from_mins(10))
                 .tls_backend_rustls()
-                .user_agent(format!(
-                    "OneClient {} ({})",
-                    env!("CARGO_PKG_VERSION"),
-                    env!("CARGO_PKG_HOMEPAGE")
-                ))
+                .user_agent(concat!("KelpieClient/", env!("CARGO_PKG_VERSION")))
                 .no_hickory_dns()
         };
 
@@ -367,13 +363,15 @@ impl RequestClient {
 mod tests {
     use super::*;
 
+    const TEST_KEY: &str = "test-key";
+
     fn request(url: &str) -> reqwest::Request {
         reqwest::Request::new(reqwest::Method::GET, url.parse().unwrap())
     }
 
     fn api_key_of(url: &str) -> Option<String> {
         let mut req = request(url);
-        apply_curseforge_auth(&mut req, oneclient_common::constants::CURSEFORGE_API_KEY).unwrap();
+        apply_curseforge_auth(&mut req, TEST_KEY).unwrap();
         req.headers()
             .get("x-api-key")
             .map(|v| v.to_str().unwrap().to_string())
@@ -390,7 +388,7 @@ mod tests {
         ] {
             assert_eq!(
                 api_key_of(url).as_deref(),
-                Some(oneclient_common::constants::CURSEFORGE_API_KEY),
+                Some(TEST_KEY),
                 "expected key on {url}"
             );
         }
@@ -410,13 +408,20 @@ mod tests {
     }
 
     #[test]
+    fn a_build_without_a_key_sends_none() {
+        let mut req = request("https://api.curseforge.com/v1/mods");
+        apply_curseforge_auth(&mut req, "").unwrap();
+        assert!(!req.headers().contains_key("x-api-key"));
+    }
+
+    #[test]
     fn does_not_override_explicit_key() {
         let mut req = request("https://api.curseforge.com/v1/mods");
         req.headers_mut().insert(
             "x-api-key",
             reqwest::header::HeaderValue::from_static("mine"),
         );
-        apply_curseforge_auth(&mut req, oneclient_common::constants::CURSEFORGE_API_KEY).unwrap();
+        apply_curseforge_auth(&mut req, TEST_KEY).unwrap();
         assert_eq!(req.headers()["x-api-key"], "mine");
     }
 }

@@ -92,7 +92,7 @@ impl Component for ActiveClusterPanel {
         } else if cluster.user_created && cluster.kind != ClusterKind::OneClient {
             (cluster.name.clone(), version)
         } else {
-            let mut parts = vec!["OneClient".to_string()];
+            let mut parts = vec!["Kelpie Client".to_string()];
             let title = if cluster.has_own_name() {
                 parts.push(version);
                 cluster.name.clone()

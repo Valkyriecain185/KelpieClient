@@ -36,10 +36,10 @@ pub use run::{Host, run};
 
 #[derive(Debug, Default, Clone, Parser)]
 #[command(
-    name = "oneclient",
+    name = "kelpie",
     version,
-    about = "Control OneClient from the command line",
-    after_help = "Commands run inside OneClient when it is open, and on their own otherwise."
+    about = "Control Kelpie Client from the command line",
+    after_help = "Commands run inside Kelpie Client when it is open, and on their own otherwise."
 )]
 pub struct Cli {
     /// Launch a cluster by its folder name
@@ -50,7 +50,7 @@ pub struct Cli {
     #[arg(long, value_name = "CODE", allow_hyphen_values = true)]
     pub share: Option<String>,
 
-    /// A oneclient://launch/<folder> or oneclient://share/<code> link
+    /// A kelpieclient://launch/<folder> or kelpieclient://share/<code> link
     #[arg(value_name = "URL", hide = true)]
     pub url: Option<String>,
 
@@ -65,7 +65,7 @@ pub struct Cli {
 impl Cli {
     pub fn parse_lenient(args: impl IntoIterator<Item = String>) -> Self {
         let mut after_flag = false;
-        let args = std::iter::once("oneclient".to_string()).chain(args.into_iter().filter(|arg| {
+        let args = std::iter::once("kelpie".to_string()).chain(args.into_iter().filter(|arg| {
             let keep = after_flag
                 || !arg.starts_with('-')
                 || matches!(arg.split('=').next(), Some("--launch" | "--share"));
@@ -128,8 +128,8 @@ impl Cli {
             if depth >= 2 {
                 let usage = built.clone().render_usage().to_string();
                 cmd = cmd.override_usage(usage.trim_start_matches("Usage: ").replacen(
-                    "oneclient cluster ",
-                    "oneclient cluster <CLUSTER> ",
+                    "kelpie cluster ",
+                    "kelpie cluster <CLUSTER> ",
                     1,
                 ));
             }
@@ -163,7 +163,7 @@ pub fn parse() -> Cli {
 /// What a command line asks for, after [`cli::CliCommand::lower`]. This is what runs and what goes over IPC.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum Command {
-    /// Set OneClient up for the first time, or finish setting it up
+    /// Set Kelpie Client up for the first time, or finish setting it up
     Setup(SetupArgs),
     /// Bring over game folders from another launcher
     Import(ImportCommand),
@@ -179,7 +179,7 @@ pub enum Command {
     Modpack(ModpackCommand),
     /// Share clusters by code and sync them to the cloud
     Share(ShareCommand),
-    /// Manage the bundles OneClient clusters are built from
+    /// Manage the bundles Kelpie Client clusters are built from
     Bundle(BundleCommand),
     /// Manage a cluster's worlds and their data packs
     World(WorldCommand),
@@ -209,18 +209,18 @@ pub enum Command {
     Recovery(RecoveryCommand),
     /// Read, accept or decline the terms of service
     Terms { action: Option<TermsCommand> },
-    /// Show what changed in the latest OneClient release
+    /// Show what changed in the latest Kelpie Client release
     Changelog {
         /// Every release instead of only the latest
         all: bool,
     },
     /// Print version and system details for bug reports
     Info,
-    /// Check for a OneClient update
+    /// Check for a Kelpie Client update
     Update,
-    /// Bring the OneClient window to the front
+    /// Bring the Kelpie Client window to the front
     Focus,
-    /// Quit OneClient
+    /// Quit Kelpie Client
     Quit,
 }
 
@@ -622,12 +622,12 @@ mod tests {
                 .to_string()
         };
         assert!(
-            usage(&["oneclient", "cluster", "X", "bisect", "start", "--help"])
-                .contains("oneclient cluster <CLUSTER> bisect start")
+            usage(&["kelpie", "cluster", "X", "bisect", "start", "--help"])
+                .contains("kelpie cluster <CLUSTER> bisect start")
         );
         assert!(
             usage(&[
-                "oneclient",
+                "kelpie",
                 "cluster",
                 "X",
                 "world",
@@ -635,18 +635,18 @@ mod tests {
                 "add",
                 "--bogus"
             ])
-            .contains("oneclient cluster <CLUSTER> world datapack add")
+            .contains("kelpie cluster <CLUSTER> world datapack add")
         );
         assert!(
-            usage(&["oneclient", "cluster", "--help"])
-                .contains("oneclient cluster [OPTIONS] <CLUSTER> <COMMAND>")
+            usage(&["kelpie", "cluster", "--help"])
+                .contains("kelpie cluster [OPTIONS] <CLUSTER> <COMMAND>")
         );
     }
 
     #[test]
     fn only_changes_ask_the_app_to_refresh() {
         let command = |args: &[&str]| {
-            Cli::try_parse_from(std::iter::once("oneclient").chain(args.iter().copied()))
+            Cli::try_parse_from(std::iter::once("kelpie").chain(args.iter().copied()))
                 .unwrap()
                 .command
                 .unwrap()
@@ -665,7 +665,7 @@ mod tests {
     #[test]
     fn importing_from_minecraft_needs_no_files_and_takes_none() {
         let strict = |args: &[&str]| {
-            Cli::try_parse_from(std::iter::once("oneclient").chain(args.iter().copied()))
+            Cli::try_parse_from(std::iter::once("kelpie").chain(args.iter().copied()))
         };
 
         let from_minecraft = strict(&[

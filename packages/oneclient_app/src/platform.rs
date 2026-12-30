@@ -351,9 +351,7 @@ pub mod tray {
     #[cfg(target_os = "macos")]
     const REPORT_ID: &str = "oneclient.report";
     #[cfg(target_os = "macos")]
-    const HELP_URL: &str = "https://discord.gg/polyfrost";
-    #[cfg(target_os = "macos")]
-    const REPORT_URL: &str = "https://github.com/Polyfrost/OneLauncher/issues/new/choose";
+    use oneclient_common::constants::{DISCORD_URL, ISSUES_URL};
 
     #[cfg(target_os = "macos")]
     const ICON: &[u8] = include_bytes!("../icons/tray.png");
@@ -416,9 +414,9 @@ pub mod tray {
                 LOGS_ID => IpcCommand::Logs,
                 QUIT_ID => IpcCommand::Quit,
                 #[cfg(target_os = "macos")]
-                HELP_ID => return super::open_url(HELP_URL),
+                HELP_ID => return DISCORD_URL.into_iter().for_each(super::open_url),
                 #[cfg(target_os = "macos")]
-                REPORT_ID => return super::open_url(REPORT_URL),
+                REPORT_ID => return ISSUES_URL.into_iter().for_each(super::open_url),
                 _ => return,
             },
             #[cfg(target_os = "windows")]
@@ -457,11 +455,11 @@ pub mod tray {
             t("oneclient.tray.menu_bar.help"),
             true,
             &[
-                &MenuItem::with_id(HELP_ID, t("oneclient.tray.menu_bar.get_help"), true, None),
+                &MenuItem::with_id(HELP_ID, t("oneclient.tray.menu_bar.get_help"), DISCORD_URL.is_some(), None),
                 &MenuItem::with_id(
                     REPORT_ID,
                     t("oneclient.tray.menu_bar.report_issue"),
-                    true,
+                    ISSUES_URL.is_some(),
                     None,
                 ),
             ],

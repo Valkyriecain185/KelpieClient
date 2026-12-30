@@ -76,11 +76,11 @@ impl InstanceRow {
             title: line_title(line, clusters),
             subtitle: if clusters.len() > 1 {
                 format!(
-                    "OneClient \u{b7} {}",
+                    "Kelpie Client \u{b7} {}",
                     crate::i18n::tf("oneclient.clusters.page.instance_count", &[&clusters.len()])
                 )
             } else {
-                "OneClient".to_string()
+                "Kelpie Client".to_string()
             },
             played: last_played_label(clusters.iter().filter_map(|c| c.last_played).max()),
             art: DynamicArt::for_version(line.major, line_art_key(line, clusters), None)

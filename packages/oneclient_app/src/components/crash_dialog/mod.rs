@@ -104,7 +104,7 @@ impl Component for CrashDialog {
                             .child(header(&crash))
                             .child(subtitle(&crash))
                             .child(body(&crash, confirm))
-                            .child(discord_card(confirm))
+                            .maybe_child(DISCORD_URL.map(|url| discord_card(url, confirm)))
                             .child(actions(&crash, dispatch, log_path.clone(), upload_confirm)),
                     ),
             )
@@ -467,7 +467,7 @@ fn link_chip(url: String, mut confirm: LinkConfirmState) -> impl IntoElement {
         .text(host_of(&url))
 }
 
-fn discord_card(mut confirm: LinkConfirmState) -> impl IntoElement {
+fn discord_card(url: &'static str, mut confirm: LinkConfirmState) -> impl IntoElement {
     rect()
         .horizontal()
         .width(Size::fill())
@@ -509,7 +509,7 @@ fn discord_card(mut confirm: LinkConfirmState) -> impl IntoElement {
         .child(
             Button::new()
                 .primary()
-                .on_press(move |_| confirm.set(Some(DISCORD_URL.to_string())))
+                .on_press(move |_| confirm.set(Some(url.to_string())))
                 .child(Icon::new(IconType::LinkExternal01).size(14.))
                 .text(t("oneclient.components.crash_dialog.discord.join")),
         )

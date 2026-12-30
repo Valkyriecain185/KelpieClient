@@ -2,6 +2,10 @@
 
 The source code of this repository is licensed under the GNU General Public License, Version 3 only, which is provided in the file [LICENSE](./LICENSE), with a header provided below. Certain files in our library wrappers may be under a different license or [require credit](#additional-libraries), with their specific headers outlined in the below non-exhaustive list.
 
+## Kelpie Client
+
+Kelpie Client is a modified version of OneClient / OneLauncher (<https://github.com/Polyfrost/OneLauncher>), first modified in December 2026. It is released under the same license, GPL-3.0-only, and is not affiliated with or endorsed by Polyfrost. The Polyfrost and OneClient logos were replaced with original Kelpie Client artwork. The notices below belong to the upstream project and are kept as required.
+
 ## OneLauncher
 
 ```txt
