@@ -2076,6 +2076,7 @@
   "oneclient.install.optional_available.title": "Optional mods available",
   "oneclient.install.required_by": "%s (required by %s)",
   "oneclient.install.view_changes": "View changes",
+  "oneclient.intro.skip": "Press any key to skip",
   "oneclient.java.legacy_macos.body": "Java %s and newer need macOS 11 or newer for their graphics libraries, so the game will likely crash on startup. This version of the game needs one of those, so no older Java can stand in.",
   "oneclient.java.legacy_macos.body_downgrade": "Java %s and newer need macOS 11 or newer for their graphics libraries, so the game will likely crash on startup. Java %s works on older macOS. Use it for this launch? To stop seeing this, pick it in this instance's Java settings.",
   "oneclient.java.legacy_macos.downgrade": "Use Java %s",

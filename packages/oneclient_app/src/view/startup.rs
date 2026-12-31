@@ -90,7 +90,10 @@ impl Component for Startup {
 
         let logo = use_memo(|| AppAssets::get_bytes("logo.svg").unwrap_or_default());
 
-        if launcher.needs_location {
+        // Onboarding animates itself in, so it waits until the intro is out of the way
+        let intro_playing = *splash.intro.read();
+
+        if launcher.needs_location && !intro_playing {
             let _ = RouterContext::get().replace(Route::OnboardingWelcome {});
             return rect().into_element();
         }
@@ -118,7 +121,7 @@ impl Component for Startup {
 
             let heading_to_onboarding = matches!(destination, Route::OnboardingWelcome { .. });
             let heading_to_terms = matches!(destination, Route::OnboardingTerms { .. });
-            if !heading_to_onboarding || !launcher.fetching {
+            if !heading_to_onboarding || !(launcher.fetching || intro_playing) {
                 // Raise the splash curtain so the hard route swap is hidden until Home settles onboarding animates itself
                 if !heading_to_onboarding && !heading_to_terms {
                     let mut active = splash.active;

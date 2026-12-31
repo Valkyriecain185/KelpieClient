@@ -41,6 +41,7 @@ pub use active_cluster::{
     use_provide_link_confirm, use_provide_onboarding_selection, use_provide_splash,
     use_provide_start_maximized, use_splash, use_start_maximized,
 };
+pub use active_cluster::{PlayIntro, use_play_intro, use_provide_play_intro};
 
 pub(crate) use actions::listed;
 pub use actions::{

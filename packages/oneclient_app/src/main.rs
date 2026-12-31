@@ -8,11 +8,11 @@ use freya::prelude::*;
 use oneclient_app::state::{AppState, LauncherInit};
 use oneclient_app::{
     Actions, ConfirmLinkOverlay, DisableConfirmState, DisableDependentsOverlay,
-    EssentialConfirmOverlay, EssentialGuardState, EventPump, StartMaximizedState, constants,
-    crash_report, events, microsoft_java, platform, router, theme, translations,
+    EssentialConfirmOverlay, EssentialGuardState, EventPump, PlayIntro, StartMaximizedState,
+    constants, crash_report, events, microsoft_java, platform, router, theme, translations,
     use_prefs, use_provide_actions, use_provide_disable_confirm, use_provide_essential_guard,
-    use_provide_link_confirm, use_provide_start_maximized, use_provide_station,
-    use_provide_system_prefs, use_settings_snapshot,
+    use_provide_link_confirm, use_provide_play_intro, use_provide_start_maximized,
+    use_provide_station, use_provide_system_prefs, use_settings_snapshot,
 };
 use oneclient_cli::Reply;
 use oneclient_cli::ipc::{self, Claim, Request};
@@ -22,6 +22,7 @@ use tokio::runtime::Builder;
 struct OneClientApp {
     needs_location: bool,
     start_maximized: bool,
+    play_intro: bool,
     boot_launch: Cell<Option<String>>,
     boot_share: Cell<Option<String>>,
 }
@@ -113,6 +114,7 @@ impl App for OneClientApp {
         use_provide_essential_guard(EssentialGuardState(essential_guard));
 
         use_provide_start_maximized(StartMaximizedState(self.start_maximized));
+        use_provide_play_intro(PlayIntro(self.play_intro));
 
         let mut palette_revision = use_state(|| 0u32);
         theme::colors::bind_revision(palette_revision);
@@ -323,6 +325,8 @@ fn main() {
             OneClientApp {
                 needs_location: false,
                 start_maximized,
+                // Only when the launcher starts, not each time it returns from the background
+                play_intro: false,
                 boot_launch: Cell::new(None),
                 boot_share: Cell::new(None),
             },
@@ -330,12 +334,18 @@ fn main() {
         )
     });
 
+    let boot_launch = cli.launch_folder();
+    let boot_share = cli.share_code();
     let window_config = main_window_config(
         OneClientApp {
             needs_location,
             start_maximized,
-            boot_launch: Cell::new(cli.launch_folder()),
-            boot_share: Cell::new(cli.share_code()),
+            // A shortcut to an instance or a share link should get straight to it
+            play_intro: settings.animations_enabled
+                && boot_launch.is_none()
+                && boot_share.is_none(),
+            boot_launch: Cell::new(boot_launch),
+            boot_share: Cell::new(boot_share),
         },
         start_maximized,
     );

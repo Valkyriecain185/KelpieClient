@@ -3,14 +3,15 @@ use freya::router::*;
 
 use crate::components::{
     AccountSwitcher, BlockedDownloadsPopup, BundleChoicesPopup, ClusterUpdatePopup, ControlCenter,
-    FlaggedInstallPopup, GenericPromptOverlay, IncompatibleInstallPopup, InviteJoinPopup,
+    FlaggedInstallPopup, GenericPromptOverlay, IncompatibleInstallPopup, Intro, InviteJoinPopup,
     JavaPromptOverlay, MicrosoftJavaPromptOverlay, ModpackConfirmPopup, NotificationCenter,
     OptionalModsPopup, PackageUpdatePopup, ReleaseMigrationPopup, SplashCurtain, StatusBar, Toasts,
     TooltipHost, UnpublishedImportPopup, UpdatePromptOverlay, use_provide_home_stack,
     use_provide_tooltips,
 };
 use crate::hooks::{
-    SplashState, use_provide_overlay_claims, use_provide_search_targets, use_provide_splash,
+    SplashState, use_play_intro, use_provide_overlay_claims, use_provide_search_targets,
+    use_provide_splash,
 };
 use crate::layout::{
     ControllerPrompts, ControllerSupport, HomeArtPrefetch, PendingLaunchDriver, SharedFocusRing,
@@ -27,7 +28,13 @@ impl Component for RootLayout {
     fn render(&self) -> impl IntoElement {
         let active = use_state(|| false);
         let home_ready = use_state(|| false);
-        use_provide_splash(SplashState { active, home_ready });
+        let play_intro = use_play_intro();
+        let intro = use_state(|| play_intro);
+        use_provide_splash(SplashState {
+            active,
+            home_ready,
+            intro,
+        });
         use_provide_overlay_claims();
         use_provide_search_targets();
         use_provide_tooltips();
@@ -73,6 +80,7 @@ impl Component for RootLayout {
             .child(Toasts)
             .child(TooltipHost)
             .child(SplashCurtain)
+            .child(Intro)
             .child(AnimationClockDriver)
             .child(ControllerSupport)
             .child(SharedFocusRing)

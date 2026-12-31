@@ -66,6 +66,7 @@ mod scrollview;
 mod segmented_control;
 mod settings_files;
 mod spinner;
+mod intro;
 mod splash_curtain;
 mod status_bar;
 mod tab_bar;
@@ -169,6 +170,7 @@ pub(crate) use scrollview::{corrected_scroll, normalize_wheel_delta, reset_key_f
 pub use segmented_control::{Segment, SegmentedControl};
 pub use settings_files::{FileChoice, file_choice_header, note, settings_file_picker};
 pub use spinner::{Spinner, centered_spinner};
+pub use intro::Intro;
 pub use splash_curtain::SplashCurtain;
 pub use status_bar::StatusBar;
 pub use tab_bar::{TabBar, TabItem};

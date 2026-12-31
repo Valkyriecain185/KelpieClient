@@ -6,7 +6,7 @@
 
 A free, open source launcher for Minecraft: Java Edition, with mods already set up for you.
 
-[Website](https://kelpieclient.sentinal-dev.co.uk) · [Source](https://github.com/Valkyriecain185/KelpieClient) · [Privacy](https://kelpieclient.sentinal-dev.co.uk/privacy.html) · [Contributing](CONTRIBUTING.md) · [Credits](ATTRIBUTION.md)
+[Website](https://kelpieclient.sentinal-dev.co.uk) · [Source](https://github.com/Valkyriecain185/KelpieClient) · [Privacy](https://kelpieclient.sentinal-dev.co.uk/privacy) · [Contributing](CONTRIBUTING.md) · [Credits](ATTRIBUTION.md)
 
 </div>
 

@@ -25,6 +25,8 @@ pub fn use_active_cluster_id() -> State<Option<ClusterId>> {
 pub struct SplashState {
     pub active: State<bool>,
     pub home_ready: State<bool>,
+    /// The opening animation still covers the window
+    pub intro: State<bool>,
 }
 
 pub fn use_provide_splash(state: SplashState) {
@@ -216,6 +218,18 @@ pub struct BrowserStateStore(pub State<HashMap<String, BrowserUiState>>);
 
 pub fn use_provide_browser_state(store: BrowserStateStore) {
     use_hook(move || provide_root_context(store));
+}
+
+/// Whether this window opens with the intro, decided before the settings channel is live
+#[derive(Clone, Copy)]
+pub struct PlayIntro(pub bool);
+
+pub fn use_provide_play_intro(play: PlayIntro) {
+    use_provide_root_context(move || play);
+}
+
+pub fn use_play_intro() -> bool {
+    consume_root_context::<PlayIntro>().0
 }
 
 pub fn use_browser_state_store() -> State<HashMap<String, BrowserUiState>> {

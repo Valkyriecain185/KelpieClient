@@ -2,50 +2,14 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kelpie Client: a Minecraft launcher with mods set up for you</title>
-<meta name="description" content="Kelpie Client is a free, open source launcher for Minecraft: Java Edition. Sign in with your Microsoft account, pick a version and play with mods already set up.">
-<link rel="canonical" href="https://kelpieclient.sentinal-dev.co.uk/">
-<link rel="icon" href="mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a2c48">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<script src="/intro-gate.js"></script>
+<!--head-->
 </head>
 <body>
-<header><div class="wrap">
-<a class="brand" href="./"><img src="mark.svg" alt="">Kelpie Client</a>
-<nav aria-label="Main"><a href="#what">What it does</a><a href="#sign-in">Sign-in</a><a href="privacy.html">Privacy</a></nav>
-</div></header>
-<main>
-<div class="wrap hero">
-<h1>Minecraft, with the mods already set up</h1>
-<p>Kelpie Client is a free, open source launcher for Minecraft: Java Edition. Pick a version, sign in with the Microsoft account you own the game on, and play.</p>
-<span class="status">Downloads aren't available yet. They'll be on this page.</span>
-<img class="shot" src="welcome.png" width="1200" height="800" alt="Kelpie Client's first screen, reading: Welcome to Kelpie Client. Let's get you set up. It only takes a minute.">
-</div>
-<section id="what"><div class="wrap">
-<h2>What the app does</h2>
-<p>It installs Minecraft: Java Edition, keeps each setup in its own instance, and starts the game for you.</p>
-<div class="features">
-<div><h3>Ready-made instances</h3><p>Start with performance and quality-of-life mods chosen and configured for your Minecraft version.</p></div>
-<div><h3>Mods and modpacks</h3><p>Browse Modrinth and CurseForge and install into an instance from inside the launcher.</p></div>
-<div><h3>Build your own</h3><p>Choose a Minecraft version and mod loader, then add only the mods you want.</p></div>
-<div><h3>Bring your setup</h3><p>Import instances from Prism Launcher, MultiMC or CurseForge exports, and export your own to share.</p></div>
-<div><h3>Java handled</h3><p>The launcher can download the version of Java your game needs.</p></div>
-<div><h3>Your look</h3><p>Switch between dark, light, glass and pixel styles, or make a theme with your own colours.</p></div>
-</div>
-</div></section>
-<section id="sign-in"><div class="wrap">
-<h2>Why it asks for your Microsoft account</h2>
-<p>Minecraft: Java Edition needs a Microsoft account that owns the game. You sign in on Microsoft's own page, so Kelpie Client never sees your password.</p>
-<p>The launcher uses that sign-in to check that you own Minecraft, load your player name and skin, and start the game as you. <a href="privacy.html">Read how your data is handled</a>.</p>
-</div></section>
-<section id="open-source"><div class="wrap">
-<h2>Open source, built on OneClient</h2>
-<p>Kelpie Client is a modified version of <a href="https://github.com/Polyfrost/OneLauncher">OneClient</a> by Polyfrost and contributors, released under the <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0 licence</a>. <a href="https://github.com/Valkyriecain185/KelpieClient">Get the source code on GitHub</a>. It is an independent project and is not affiliated with or endorsed by Polyfrost.</p>
-</div></section>
-</main>
-<footer><div class="wrap">
-<p>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
-<p><a href="terms.html">Terms</a> &nbsp; <a href="privacy.html">Privacy</a> &nbsp; <a href="mailto:lewismcstay6@gmail.com">Contact</a></p>
-</div></footer>
+<div id="root"><!--app--></div>
+<script type="module" src="/src/main.tsx"></script>
 </body>
 </html>
